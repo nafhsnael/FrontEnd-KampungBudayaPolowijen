@@ -112,6 +112,7 @@ function BookingModal({
   const [date, setDate] = useState("");
   const [participants, setParticipants] = useState("");
   const [payment, setPayment] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   const isValid =
     name.trim() && phone.trim() && date && participants.trim() && payment;
@@ -119,8 +120,7 @@ function BookingModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValid) return;
-    // TODO: kirim pesanan ke API
-    onClose();
+    setError("API pemesanan belum tersedia. Pesanan belum dikirim.");
   };
 
   return (
@@ -136,6 +136,11 @@ function BookingModal({
       }
     >
       <form onSubmit={handleSubmit} className="space-y-3">
+        {error && (
+          <p role="alert" className="rounded-md bg-[#FFF0ED] px-3 py-2 text-xs text-[#9B3D32]">
+            {error}
+          </p>
+        )}
         <div>
           <label htmlFor="booking-name" className={labelClass}>
             Nama pemesan
@@ -697,9 +702,10 @@ export default function AdminPackageSection() {
       setPosition(target);
       return;
     }
-    const startTime = performance.now();
+    let startTime: number | null = null;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - startTime) / ANIM_MS);
+      const animationStart = startTime ?? (startTime = now);
+      const t = Math.min(1, (now - animationStart) / ANIM_MS);
       const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
       setPosition(from + (target - from) * eased);
       rafRef.current = t < 1 ? requestAnimationFrame(tick) : null;

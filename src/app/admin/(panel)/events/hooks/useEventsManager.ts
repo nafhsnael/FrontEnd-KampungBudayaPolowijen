@@ -19,10 +19,9 @@ export default function useEventsManager() {
   const [deleting, setDeleting] = useState(false);
 
   const loadEvents = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
       setEvents(await fetchEventItems());
+      setError(null);
     } catch (loadError) {
       setError(
         loadError instanceof Error
@@ -35,8 +34,28 @@ export default function useEventsManager() {
   }, []);
 
   useEffect(() => {
-    void loadEvents();
-  }, [loadEvents]);
+    let active = true;
+    fetchEventItems()
+      .then((items) => {
+        if (!active) return;
+        setEvents(items);
+        setError(null);
+      })
+      .catch((loadError: unknown) => {
+        if (!active) return;
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Gagal memuat data event."
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const { nearestEvent, historyEvents } = useMemo(() => {
     const nearestEvents = events
@@ -76,6 +95,7 @@ export default function useEventsManager() {
         posterFile
       );
       setFormOpen(false);
+      setLoading(true);
       await loadEvents();
     } catch (saveError) {
       setDialogError(
@@ -97,6 +117,7 @@ export default function useEventsManager() {
     try {
       await deleteEventItem(deleteTarget.id);
       setDeleteTarget(null);
+      setLoading(true);
       await loadEvents();
     } catch (deleteError) {
       setError(

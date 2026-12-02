@@ -70,10 +70,6 @@ const SECTION_CONFIG: Record<
   },
 };
 
-function isCatalogSection(value: string): value is CatalogSection {
-  return value === "umkm" || value === "events";
-}
-
 function fetchCatalogItems(section: CatalogSection): Promise<CatalogRecord[]> {
   return section === "umkm" ? fetchUmkmItems() : fetchEventItems();
 }

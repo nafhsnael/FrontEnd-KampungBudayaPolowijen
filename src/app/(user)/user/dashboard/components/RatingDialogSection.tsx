@@ -1,19 +1,11 @@
-import { Star, X } from "lucide-react";
+import { X } from "lucide-react";
 
 export default function RatingDialogSection({
   isOpen,
   onClose,
-  rating,
-  submitted,
-  onRatingChange,
-  onSubmit,
 }: {
   isOpen: boolean;
   onClose: () => void;
-  rating: number;
-  submitted: boolean;
-  onRatingChange: (rating: number) => void;
-  onSubmit: () => void;
 }) {
   if (!isOpen) return null;
 
@@ -51,37 +43,9 @@ export default function RatingDialogSection({
           Bagikan penilaianmu untuk membantu kami merawat pengalaman di Kampung
           Budaya Polowijen.
         </p>
-        <div className="mt-5 flex items-center gap-2" aria-label="Pilih rating">
-          {[1, 2, 3, 4, 5].map((ratingValue) => (
-            <button
-              key={ratingValue}
-              type="button"
-              aria-label={`${ratingValue} dari 5 bintang`}
-              aria-pressed={rating === ratingValue}
-              onClick={() => onRatingChange(ratingValue)}
-              className="p-1 text-[#c49a4a]"
-            >
-              <Star
-                size={28}
-                fill={ratingValue <= rating ? "currentColor" : "none"}
-                strokeWidth={1.8}
-              />
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          disabled={rating === 0}
-          onClick={onSubmit}
-          className="mt-5 w-full rounded-[6px] bg-[#9b3d32] px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          Kirim rating
-        </button>
-        {submitted && (
-          <p role="status" className="mt-3 text-sm font-semibold text-[#315642]">
-            Terima kasih atas penilaianmu.
-          </p>
-        )}
+        <p role="status" className="mt-4 text-sm text-[#9b3d32]">
+          Fitur rating belum tersedia karena API ulasan belum terhubung.
+        </p>
       </section>
     </div>
   );

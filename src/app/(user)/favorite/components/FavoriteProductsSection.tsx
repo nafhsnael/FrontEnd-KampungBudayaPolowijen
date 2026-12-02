@@ -6,7 +6,7 @@ export type FavoriteProduct = {
   name: string;
   category?: string;
   price: number;
-  image: string;
+  image?: string;
 };
 
 type FavoriteProductsSectionProps = {
@@ -50,13 +50,17 @@ export default function FavoriteProductsSection({
           className="overflow-hidden rounded-xl border border-[#ead7b8] bg-[#3D2018] text-white shadow-sm"
         >
           <div className="relative aspect-4/3 bg-[#f1e5d1]">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              sizes="(max-width: 640px) 50vw, 25vw"
-              className="object-cover"
-            />
+            {product.image ? (
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-cover"
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-xs text-stone-600">Gambar belum tersedia</div>
+            )}
             <button
               type="button"
               onClick={() => onRemove(product.id)}

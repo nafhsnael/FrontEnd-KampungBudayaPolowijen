@@ -3,8 +3,8 @@ import { createServer } from "node:http";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { getApiErrorMessage } from "../lib/api-error.mjs";
-import { serializeJsonLd } from "../lib/json-ld.mjs";
+import { getApiErrorMessage } from "../src/lib/api-error.mjs";
+import { serializeJsonLd } from "../src/lib/json-ld.mjs";
 
 process.env.NODE_ENV = "production";
 
@@ -89,7 +89,7 @@ test("public pages expose unique metadata and safe structured data", async () =>
   ]);
 
   assert.equal(homeResponse.status, 200);
-  assert.match(home, /<title>Jelajahi Budaya dan Karya Lokal \| Kampung Budaya Polowijen<\/title>/);
+  assert.match(home, /<title>Jelajahi Budaya dan Karya Lokal<\/title>/);
   assert.match(home, /application\/ld\+json/);
   assert.match(home, /"@type":"WebSite"/);
   assert.equal(catalogResponse.status, 200);

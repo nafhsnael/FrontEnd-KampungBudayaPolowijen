@@ -107,8 +107,6 @@ export default function AdminDashboardContent() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setStatsError(null);
     fetchAdminDashboardStats()
       .then((result) => {
         if (active) setStats(result);
@@ -133,10 +131,6 @@ export default function AdminDashboardContent() {
 
   useEffect(() => {
     let active = true;
-    setUsersLoading(true);
-    setUsersError(null);
-    setUsers([]);
-
     fetchUsersPageFromApi({ page: userPage, limit: 10 })
       .then((result) => {
         if (!active) return;
@@ -261,12 +255,27 @@ export default function AdminDashboardContent() {
               </p>
             </div>
           </div>
-          <Link
-            href="/admin/data-user"
-            className="rounded-full bg-[#F7F4EF] px-3 py-1 text-[8px] text-[#8A7F75] hover:bg-[#EFE8DE]"
-          >
-            Lihat semua
-          </Link>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void loadDashboard()}
+              disabled={loading || usersLoading}
+              aria-label="Muat ulang dashboard"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#E8E0D5] text-[#8A7F75] hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <RefreshCw
+                size={12}
+                className={loading || usersLoading ? "animate-spin" : ""}
+                aria-hidden="true"
+              />
+            </button>
+            <Link
+              href="/admin/data-user"
+              className="rounded-full bg-[#F7F4EF] px-3 py-1 text-[8px] text-[#8A7F75] hover:bg-[#EFE8DE]"
+            >
+              Lihat semua
+            </Link>
+          </div>
         </header>
 
         {usersError && (
@@ -421,7 +430,12 @@ export default function AdminDashboardContent() {
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setUserPage((page) => Math.max(page - 1, 1))}
+                onClick={() => {
+                  setUsersLoading(true);
+                  setUsersError(null);
+                  setUsers([]);
+                  setUserPage((page) => Math.max(page - 1, 1));
+                }}
                 disabled={usersLoading || userPage <= 1}
                 aria-label="Halaman user sebelumnya"
                 className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#E7DED2] text-[#827970] hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-40"
@@ -430,11 +444,14 @@ export default function AdminDashboardContent() {
               </button>
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  setUsersLoading(true);
+                  setUsersError(null);
+                  setUsers([]);
                   setUserPage((page) =>
                     Math.min(page + 1, usersPagination?.totalPages ?? page),
-                  )
-                }
+                  );
+                }}
                 disabled={
                   usersLoading ||
                   userPage >= (usersPagination?.totalPages ?? userPage)

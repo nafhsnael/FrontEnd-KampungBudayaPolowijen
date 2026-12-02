@@ -12,7 +12,11 @@ export default function ProductCard({ product, isFavorite = false, onToggleFavor
   return (
     <article className="group overflow-hidden rounded-xl border border-[#ead7b8] bg-[#4A2920] text-white shadow-sm transition-transform hover:-translate-y-0.5">
       <div className="relative aspect-4/3 bg-[#f1e5d1]">
-        <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />
+        {product.image ? (
+          <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center text-xs text-stone-600">Gambar belum tersedia</div>
+        )}
         <button type="button" onClick={(event) => { event.stopPropagation(); onToggleFavorite?.(product.id); }} aria-pressed={isFavorite} aria-label={isFavorite ? `Hapus ${product.name} dari favorit` : `Simpan ${product.name}`} className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-[#9B3D32]">
           <Heart size={15} fill={isFavorite ? "currentColor" : "none"} />
         </button>

@@ -1,20 +1,70 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import BottomNav, { type BottomNavItem } from "@/components/layout/BottomNav";
 import FavoriteHero from "./FavoriteHero";
 import FavoriteProductsSection from "./FavoriteProductsSection";
-import { UMKM_PRODUCTS } from "@/data/umkm-products";
 import { useFavoriteIds } from "@/hooks/use-favorite-ids";
+import { fetchPublicUmkmItems } from "@/services/public-content";
+import type { FavoriteProduct } from "./FavoriteProductsSection";
 
 export default function FavoritePage() {
   const router = useRouter();
+  const [products, setProducts] = useState<FavoriteProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const { favoriteIds, isLoaded, storageError, toggleFavorite } =
     useFavoriteIds();
 
-  const favoriteProducts = UMKM_PRODUCTS.filter((product) =>
-    favoriteIds.includes(product.id),
-  );
+  const loadProducts = useCallback(async () => {
+    try {
+      const records = await fetchPublicUmkmItems();
+      setProducts(records
+        .filter((record) => favoriteIds.includes(record.id))
+        .map((record) => ({
+          id: record.id,
+          name: record.name,
+          category: record.category,
+          price: record.price,
+          image: record.imageUrl ?? undefined,
+        })));
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Gagal memuat data UMKM.");
+    } finally {
+      setLoading(false);
+    }
+  }, [favoriteIds]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    let active = true;
+    fetchPublicUmkmItems()
+      .then((records) => {
+        if (active) {
+          setProducts(records
+            .filter((record) => favoriteIds.includes(record.id))
+            .map((record) => ({
+              id: record.id,
+              name: record.name,
+              category: record.category,
+              price: record.price,
+              image: record.imageUrl ?? undefined,
+            })));
+        }
+      })
+      .catch((loadError: unknown) => {
+        if (active) {
+          setError(loadError instanceof Error ? loadError.message : "Gagal memuat data UMKM.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isLoaded, favoriteIds]);
 
   const handleNavigation = (item: BottomNavItem) => {
     const routes: Record<BottomNavItem, string> = {
@@ -36,12 +86,32 @@ export default function FavoritePage() {
             {storageError}
           </p>
         )}
+        {error && (
+          <div role="alert" className="mt-5 text-center text-sm text-[#9B3D32]">
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                void loadProducts();
+              }}
+              className="mt-2 font-semibold underline"
+            >
+              Coba lagi
+            </button>
+          </div>
+        )}
         {isLoaded ? (
-          <FavoriteProductsSection
-            products={favoriteProducts}
-            onRemove={toggleFavorite}
-            onExplore={() => void router.push("/umkm")}
-          />
+          loading ? (
+            <p role="status" className="mt-12 text-center text-sm text-stone-600">Memuat produk favorit...</p>
+          ) : !error ? (
+            <FavoriteProductsSection
+              products={products}
+              onRemove={toggleFavorite}
+              onExplore={() => void router.push("/umkm")}
+            />
+          ) : null
         ) : (
           <section
             aria-label="Memuat produk favorit"

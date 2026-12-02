@@ -38,8 +38,6 @@ const shortcuts = [
 
 export default function ExploreShortcutsSection() {
   const [ratingOpen, setRatingOpen] = useState(false);
-  const [rating, setRating] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
 
   return (
     <>
@@ -67,7 +65,6 @@ export default function ExploreShortcutsSection() {
               onClick={(event) => {
                 if (action === "rating") {
                   event.preventDefault();
-                  setSubmitted(false);
                   setRatingOpen(true);
                 }
               }}
@@ -91,13 +88,6 @@ export default function ExploreShortcutsSection() {
       <RatingDialogSection
         isOpen={ratingOpen}
         onClose={() => setRatingOpen(false)}
-        rating={rating}
-        submitted={submitted}
-        onRatingChange={(nextRating) => {
-          setRating(nextRating);
-          setSubmitted(false);
-        }}
-        onSubmit={() => setSubmitted(true)}
       />
     </>
   );

@@ -30,14 +30,17 @@ export default function AdminEventsPage() {
         onEdit={events.openEditForm}
         onDelete={(event) => void events.removeEvent(event)}
       />
-      <EventFormSection
-        isOpen={events.formOpen}
-        event={events.editingEvent}
-        saving={events.saving}
-        error={events.dialogError}
-        onClose={events.closeForm}
-        onSave={events.saveEvent}
-      />
+      {events.formOpen && (
+        <EventFormSection
+          key={events.editingEvent?.id ?? "new"}
+          isOpen={events.formOpen}
+          event={events.editingEvent}
+          saving={events.saving}
+          error={events.dialogError}
+          onClose={events.closeForm}
+          onSave={events.saveEvent}
+        />
+      )}
       {events.deleteTarget && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-[#211610]/55 p-4"

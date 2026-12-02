@@ -160,8 +160,8 @@ Komponen lintas halaman tetap berada di `app/components/`.
   dan client konsisten.
 - Data halaman yang tidak membutuhkan autentikasi tetap menggunakan rendering
   default Next.js. Halaman favorit/dashboard, login, register, dan detail UMKM
-  yang masih berupa placeholder diberi `noindex`; autentikasi tetap dijaga oleh
-  route guard dan API, bukan oleh robots metadata.
+  diberi `noindex`; autentikasi tetap dijaga oleh route guard dan API, bukan
+  oleh robots metadata.
 - Metadata Open Graph dan canonical memakai `NEXT_PUBLIC_SITE_URL` bila diatur.
   Atur nilainya sebagai URL publik lengkap, misalnya
   `https://kampungbudayapolowijen.example`. Di Vercel, domain project digunakan

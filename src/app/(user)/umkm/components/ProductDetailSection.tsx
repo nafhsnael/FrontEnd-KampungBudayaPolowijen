@@ -3,7 +3,7 @@ import Image from "next/image";
 
 type ProductDetailSectionProps = {
   name: string;
-  image: string;
+  image?: string;
   description: string;
   price: number;
   gallery: string[];
@@ -39,13 +39,17 @@ export default function ProductDetailSection({
         >
           <ArrowLeft size={18} />
         </button>
-        <Image
-          src={image}
-          alt={name}
-          fill
-          sizes="(max-width: 640px) 100vw, 420px"
-          className="object-cover"
-        />
+        {image ? (
+          <Image
+            src={image}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 100vw, 420px"
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-sm text-stone-600">Gambar belum tersedia</div>
+        )}
       </div>
       <div className="grid grid-cols-4 gap-2 px-5 py-4">
         {gallery.slice(0, 4).map((galleryImage, index) => (

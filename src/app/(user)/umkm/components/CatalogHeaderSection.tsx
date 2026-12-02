@@ -8,18 +8,18 @@ type CatalogHeaderSectionProps = {
   viewMode: Exclude<ViewMode, "detail">;
   category: string;
   search: string;
+  categories: string[];
   onCategoryChange: (category: string) => void;
   onSearchChange: (search: string) => void;
   onShowAll: () => void;
   onShowHome: () => void;
 };
 
-const categories = ["Semua", "Makanan", "Kerajinan", "Fashion"];
-
 export default function CatalogHeaderSection({
   viewMode,
   category,
   search,
+  categories,
   onCategoryChange,
   onSearchChange,
   onShowAll,
@@ -63,7 +63,7 @@ export default function CatalogHeaderSection({
       {viewMode === "home" ? (
         <>
           <nav aria-label="Kategori produk" className="mt-5 flex gap-2 overflow-x-auto pb-2">
-            {categories.map((item) => (
+            {["Semua", ...categories].map((item) => (
               <button
                 key={item}
                 type="button"

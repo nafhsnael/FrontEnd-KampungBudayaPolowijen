@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { X } from "lucide-react";
 import type { CatalogFormData, EventRecord } from "@/services/admin-content";
 
@@ -43,13 +43,6 @@ export default function EventFormSection({
 }) {
   const [form, setForm] = useState<EventFormState>(() => makeFormState(event));
   const [posterFile, setPosterFile] = useState<File | null>(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      setForm(makeFormState(event));
-      setPosterFile(null);
-    }
-  }, [event, isOpen]);
 
   if (!isOpen) return null;
 
