@@ -1,5 +1,6 @@
 import { getAuthSession } from "@/lib/auth/session";
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
+import { apiUrl } from "@/lib/api-url";
 
 export type UserStatus = "Aktif" | "Suspended";
 export type UserAccess = "admin" | "user";
@@ -27,8 +28,6 @@ export type UserListPage = {
   pagination: UserListPagination;
 };
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-
 function getAuthHeader(): Record<string, string> {
   const session = getAuthSession();
   return session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {};
@@ -48,7 +47,7 @@ export async function fetchUsersPageFromApi(filters?: {
   params.append("page", String(filters?.page ?? 1));
   params.append("limit", String(filters?.limit ?? 100));
 
-  const url = `${API_BASE}/api/admin/users?${params.toString()}`;
+  const url = apiUrl(`/api/admin/users?${params.toString()}`);
   const response = await fetch(url, {
     method: "GET",
     headers: {
@@ -136,7 +135,7 @@ export async function updateUserApi(
   id: number | string,
   data: Partial<UserRecord>
 ): Promise<UserRecord> {
-  const url = `${API_BASE}/api/admin/users/${id}`;
+  const url = apiUrl(`/api/admin/users/${id}`);
   const response = await fetch(url, {
     method: "PUT",
     headers: {
@@ -187,7 +186,7 @@ export async function createUserApi(data: {
   status: UserStatus;
   password: string;
 }): Promise<void> {
-  const response = await fetch(`${API_BASE}/api/admin/users`, {
+  const response = await fetch(apiUrl("/api/admin/users"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -210,7 +209,7 @@ export async function createUserApi(data: {
 }
 
 export async function deleteUserApi(id: number | string): Promise<void> {
-  const response = await fetch(`${API_BASE}/api/admin/users/${id}`, {
+  const response = await fetch(apiUrl(`/api/admin/users/${id}`), {
     method: "DELETE",
     headers: getAuthHeader(),
   });

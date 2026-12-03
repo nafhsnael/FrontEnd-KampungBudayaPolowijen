@@ -1,11 +1,27 @@
 import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
-const apiOrigin = process.env.NEXT_PUBLIC_API_URL
-  ? new URL(process.env.NEXT_PUBLIC_API_URL).origin
-  : isProduction
-    ? ""
-    : "http://localhost:5000";
+const PRODUCTION_API_ORIGIN =
+  "https://back-end-kampung-budaya-polowijen-three.vercel.app";
+const DEVELOPMENT_API_ORIGIN = "http://localhost:5000";
+
+function toOrigin(value?: string): string | null {
+  if (!value) return null;
+  try {
+    return new URL(value).origin;
+  } catch {
+    return null;
+  }
+}
+
+const configuredApiOrigin = toOrigin(process.env.NEXT_PUBLIC_API_URL);
+const connectSrc = Array.from(
+  new Set([
+    "'self'",
+    ...(configuredApiOrigin ? [configuredApiOrigin] : []),
+    isProduction ? PRODUCTION_API_ORIGIN : DEVELOPMENT_API_ORIGIN,
+  ])
+);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -17,7 +33,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://res.cloudinary.com",
   "font-src 'self' data:",
-  `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ""}`,
+  `connect-src ${connectSrc.join(" ")}`,
   ...(isProduction ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 

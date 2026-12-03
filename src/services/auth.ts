@@ -1,5 +1,6 @@
 import type { UserRole } from "@/lib/auth/session";
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
+import { apiUrl } from "@/lib/api-url";
 
 type LoginResult = {
   accessToken: string;
@@ -44,7 +45,7 @@ async function loginAtEndpoint(
 ): Promise<LoginResult> {
   return parseLoginResponse(
     await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}${endpoint}`,
+      apiUrl(endpoint),
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -61,7 +62,7 @@ export async function logout(accessToken: string): Promise<void> {
 
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/api/auth/logout`,
+      apiUrl("/api/auth/logout"),
       {
         method: "POST",
         headers: { Authorization: `Bearer ${accessToken}` },

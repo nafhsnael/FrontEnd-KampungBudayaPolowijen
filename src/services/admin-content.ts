@@ -1,7 +1,6 @@
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
 import { getAuthSession } from "@/lib/auth/session";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+import { apiUrl } from "@/lib/api-url";
 
 export type UmkmRecord = {
   id: string;
@@ -119,7 +118,7 @@ async function requestData(
   if (!isFormData) headers.set("Content-Type", "application/json");
   headers.set("Authorization", `Bearer ${session.accessToken}`);
 
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     headers,
   });

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { blobAsset } from "@/lib/blob-assets";
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
+import { apiUrl } from "@/lib/api-url";
 
 const GoogleIcon = () => (
 	<svg
@@ -92,7 +93,7 @@ export default function RegisterPage() {
 		setIsLoading(true);
 		try {
 			const response = await fetch(
-				`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/api/auth/register`,
+				apiUrl("/api/auth/register"),
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },

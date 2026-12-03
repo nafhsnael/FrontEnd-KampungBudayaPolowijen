@@ -1,7 +1,6 @@
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
+import { apiUrl } from "@/lib/api-url";
 import type { EventRecord, UmkmRecord } from "@/services/admin-content";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -26,7 +25,7 @@ function parseUmkm(value: unknown): UmkmRecord {
 }
 
 async function requestData(path: string): Promise<unknown> {
-  const response = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+  const response = await fetch(apiUrl(path), { cache: "no-store" });
   if (!response.ok) {
     throw new Error(await getApiErrorMessage(response, "Gagal memuat data UMKM."));
   }
