@@ -36,12 +36,16 @@ type FormKey =
   | "status";
 
 type FormState = Record<FormKey, string>;
+type CatalogFormState = FormState & { customCategory: string };
 type FieldDefinition = {
   key: FormKey;
   label: string;
   type: "text" | "url" | "number" | "date" | "textarea" | "status" | "file" | "category";
   required?: boolean;
 };
+
+const UMKM_CATEGORIES = ["Kriya", "Kuliner", "Minuman"] as const;
+const OTHER_CATEGORY_VALUE = "__other__";
 
 const SECTION_CONFIG: Record<
   CatalogSection,
@@ -74,11 +78,21 @@ function fetchCatalogItems(section: CatalogSection): Promise<CatalogRecord[]> {
   return section === "umkm" ? fetchUmkmItems() : fetchEventItems();
 }
 
-function makeFormState(section: CatalogSection, item?: CatalogRecord): FormState {
+function makeFormState(section: CatalogSection, item?: CatalogRecord): CatalogFormState {
+  const savedCategory = item && "category" in item ? item.category : "";
+  const isStandardCategory = UMKM_CATEGORIES.some(
+    (category) => category === savedCategory
+  );
+
   return {
     name: item?.name ?? "",
     description: item?.description ?? "",
-    category: item && "category" in item ? item.category : "",
+    category: savedCategory
+      ? isStandardCategory
+        ? savedCategory
+        : OTHER_CATEGORY_VALUE
+      : "",
+    customCategory: savedCategory && !isStandardCategory ? savedCategory : "",
     price: item && "price" in item ? String(item.price) : "",
     imageUrl: item && "imageUrl" in item ? item.imageUrl ?? "" : "",
     eventDate: item && "eventDate" in item ? item.eventDate : "",
@@ -139,7 +153,7 @@ function CatalogManager({ section }: { section: CatalogSection }) {
   const [editing, setEditing] = useState<CatalogRecord | undefined>();
   const [deleteTarget, setDeleteTarget] = useState<CatalogRecord | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [form, setForm] = useState<FormState>(() => makeFormState(section));
+  const [form, setForm] = useState<CatalogFormState>(() => makeFormState(section));
   const [imageFile, setImageFile] = useState<File | null>(null);
 
   const loadItems = useCallback(async () => {
@@ -248,7 +262,10 @@ function CatalogManager({ section }: { section: CatalogSection }) {
         price: form.price.trim() || "0",
         imageUrl: form.imageUrl.trim() || null,
         posterUrl: form.posterUrl.trim() || null,
-        category: form.category.trim(),
+        category:
+          section === "umkm" && form.category === OTHER_CATEGORY_VALUE
+            ? form.customCategory.trim()
+            : form.category.trim(),
         eventDate: form.eventDate,
         capacity: form.capacity.trim(),
         status: form.status,
@@ -429,19 +446,42 @@ function CatalogManager({ section }: { section: CatalogSection }) {
                       <option value="Completed">Completed</option>
                     </select>
                   ) : field.type === "category" ? (
-                    <select
-                      value={form[field.key]}
-                      onChange={(event) =>
-                        updateField(field.key, event.target.value)
-                      }
-                      required={field.required}
-                      className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-[10px] text-[#4A342A] outline-none focus:border-[#C49A4A]"
-                    >
-                      <option value="">Pilih jenis usaha</option>
-                      <option value="Kriya">Kriya</option>
-                      <option value="Kuliner">Kuliner</option>
-                      <option value="Minuman">Minuman</option>
-                    </select>
+                    <>
+                      <select
+                        value={form[field.key]}
+                        onChange={(event) =>
+                          updateField(field.key, event.target.value)
+                        }
+                        required={field.required}
+                        className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-[10px] text-[#4A342A] outline-none focus:border-[#C49A4A]"
+                      >
+                        <option value="Kriya">Kriya</option>
+                        <option value="Kuliner">Kuliner</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value={OTHER_CATEGORY_VALUE}>Lainnya</option>
+                      </select>
+                      {form[field.key] === OTHER_CATEGORY_VALUE && (
+                        <>
+                          <span className="mb-1.5 mt-3 block text-[9px] text-[#75685F]">
+                            Jenis usaha lainnya
+                          </span>
+                          <input
+                            type="text"
+                            value={form.customCategory}
+                            onChange={(event) =>
+                              setForm((current) => ({
+                                ...current,
+                                customCategory: event.target.value,
+                              }))
+                            }
+                            maxLength={100}
+                            required
+                            aria-label="Jenis usaha lainnya"
+                            className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-[10px] text-[#4A342A] outline-none focus:border-[#C49A4A] focus:ring-2 focus:ring-[#C49A4A]/10"
+                          />
+                        </>
+                      )}
+                    </>
                   ) : (
                     <input
                       type={field.type}
