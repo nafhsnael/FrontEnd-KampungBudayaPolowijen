@@ -11,7 +11,6 @@ type EventFormState = {
   capacity: string;
   price: string;
   posterUrl: string;
-  status: string;
 };
 
 function makeFormState(event: EventRecord | null): EventFormState {
@@ -22,7 +21,6 @@ function makeFormState(event: EventRecord | null): EventFormState {
     capacity: event?.capacity ?? "",
     price: event?.price ?? "",
     posterUrl: event?.posterUrl ?? "",
-    status: event?.status ?? "Upcoming",
   };
 }
 
@@ -52,13 +50,7 @@ export default function EventFormSection({
 
   function handleSubmit(submitEvent: FormEvent<HTMLFormElement>) {
     submitEvent.preventDefault();
-    onSave(
-      {
-        ...form,
-        status: form.status,
-      },
-      posterFile
-    );
+    onSave(form, posterFile);
   }
 
   return (
@@ -167,19 +159,6 @@ export default function EventFormSection({
               />
             </label>
           </div>
-
-          <label className="block">
-            <span className="mb-1 block text-xs text-[#75685F]">Status event</span>
-            <select
-              value={form.status}
-              onChange={(eventChange) => updateField("status", eventChange.target.value)}
-              className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-sm text-[#4A342A] outline-none focus:border-[#C49A4A]"
-            >
-              <option value="Upcoming">Upcoming</option>
-              <option value="Ongoing">Ongoing</option>
-              <option value="Completed">Completed</option>
-            </select>
-          </label>
 
           <button
             type="submit"
