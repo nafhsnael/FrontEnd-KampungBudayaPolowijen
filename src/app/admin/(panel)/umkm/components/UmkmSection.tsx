@@ -558,7 +558,7 @@ function UmkmView({
         <button
           type="button"
           onClick={onCreate}
-          className="inline-flex h-9 items-center gap-2 rounded-md bg-[#4A291F] px-4 text-[10px] font-semibold text-white shadow-sm hover:bg-[#633A2D]"
+          className="ml-auto inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#4A291F] px-4 text-[10px] font-semibold text-white shadow-sm hover:bg-[#633A2D]"
         >
           <Plus size={14} aria-hidden="true" />
           Tambah UMKM Baru
