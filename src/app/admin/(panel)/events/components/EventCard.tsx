@@ -1,4 +1,4 @@
-import { CalendarDays, Pencil, Trash2 } from "lucide-react";
+import { Archive, CalendarDays, Pencil, Trash2 } from "lucide-react";
 import type { EventRecord } from "@/services/admin-content";
 
 function safePosterStyle(posterUrl: string | null) {
@@ -27,10 +27,14 @@ function EventActions({
   event,
   onEdit,
   onDelete,
+  onMoveToHistory,
+  movingToHistory,
 }: {
   event: EventRecord;
   onEdit: (event: EventRecord) => void;
   onDelete: (event: EventRecord) => void;
+  onMoveToHistory?: (event: EventRecord) => void;
+  movingToHistory: boolean;
 }) {
   return (
     <div className="absolute right-3 top-3 flex gap-1">
@@ -42,6 +46,18 @@ function EventActions({
       >
         <Pencil size={11} aria-hidden="true" />
       </button>
+      {onMoveToHistory && (
+        <button
+          type="button"
+          onClick={() => onMoveToHistory(event)}
+          disabled={movingToHistory}
+          aria-label={`Pindahkan ${event.name} ke riwayat event`}
+          title="Pindahkan ke riwayat event"
+          className="flex h-6 w-6 items-center justify-center rounded-md border border-[#E8DCCB] bg-white text-[#9A7556] hover:bg-[#F4E7D1] disabled:cursor-wait disabled:opacity-50"
+        >
+          <Archive size={11} aria-hidden="true" />
+        </button>
+      )}
       <button
         type="button"
         onClick={() => onDelete(event)}
@@ -59,11 +75,15 @@ export default function EventCard({
   featured = false,
   onEdit,
   onDelete,
+  onMoveToHistory,
+  movingToHistory = false,
 }: {
   event: EventRecord;
   featured?: boolean;
   onEdit: (event: EventRecord) => void;
   onDelete: (event: EventRecord) => void;
+  onMoveToHistory?: (event: EventRecord) => void;
+  movingToHistory?: boolean;
 }) {
   return (
     <article
@@ -71,7 +91,13 @@ export default function EventCard({
         featured ? "" : "flex flex-col gap-3 sm:flex-row sm:items-center"
       }`}
     >
-      <EventActions event={event} onEdit={onEdit} onDelete={onDelete} />
+      <EventActions
+        event={event}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onMoveToHistory={onMoveToHistory}
+        movingToHistory={movingToHistory}
+      />
 
       <div className={featured ? "" : "flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center"}>
         <div

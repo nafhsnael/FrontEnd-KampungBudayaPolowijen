@@ -17,6 +17,7 @@ export default function useEventsManager() {
   const [editingEvent, setEditingEvent] = useState<EventRecord | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<EventRecord | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [movingEventId, setMovingEventId] = useState<string | null>(null);
 
   const loadEvents = useCallback(async () => {
     try {
@@ -110,6 +111,32 @@ export default function useEventsManager() {
     setDeleteTarget(event);
   }
 
+  async function moveEventToHistory(event: EventRecord) {
+    setMovingEventId(event.id);
+    setError(null);
+    try {
+      await saveEventItem(event.id, {
+        name: event.name,
+        description: event.description,
+        eventDate: event.eventDate,
+        capacity: event.capacity,
+        price: event.price,
+        posterUrl: event.posterUrl,
+        status: "Completed",
+      });
+      setLoading(true);
+      await loadEvents();
+    } catch (moveError) {
+      setError(
+        moveError instanceof Error
+          ? moveError.message
+          : "Gagal memindahkan event ke riwayat."
+      );
+    } finally {
+      setMovingEventId(null);
+    }
+  }
+
   async function confirmDeleteEvent() {
     if (!deleteTarget) return;
     setDeleting(true);
@@ -142,10 +169,12 @@ export default function useEventsManager() {
     editingEvent,
     deleteTarget,
     deleting,
+    movingEventId,
     openCreateForm,
     openEditForm,
     saveEvent,
     removeEvent,
+    moveEventToHistory,
     confirmDeleteEvent,
     cancelDeleteEvent: () => setDeleteTarget(null),
     closeForm: () => setFormOpen(false),

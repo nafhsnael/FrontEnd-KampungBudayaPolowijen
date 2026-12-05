@@ -5,10 +5,14 @@ export default function NearestEventSection({
   events,
   onEdit,
   onDelete,
+  onMoveToHistory,
+  movingEventId,
 }: {
   events: EventRecord[];
   onEdit: (event: EventRecord) => void;
   onDelete: (event: EventRecord) => void;
+  onMoveToHistory: (event: EventRecord) => void;
+  movingEventId: string | null;
 }) {
   if (events.length === 0) {
     return (
@@ -27,6 +31,8 @@ export default function NearestEventSection({
           featured
           onEdit={onEdit}
           onDelete={onDelete}
+          onMoveToHistory={onMoveToHistory}
+          movingToHistory={movingEventId !== null}
         />
       ))}
     </div>

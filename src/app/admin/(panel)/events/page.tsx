@@ -24,6 +24,8 @@ export default function AdminEventsPage() {
         events={events.nearestEvent}
         onEdit={events.openEditForm}
         onDelete={(event) => void events.removeEvent(event)}
+        onMoveToHistory={(event) => void events.moveEventToHistory(event)}
+        movingEventId={events.movingEventId}
       />
       <EventHistorySection
         events={events.historyEvents}
