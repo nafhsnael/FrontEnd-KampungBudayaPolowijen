@@ -97,11 +97,13 @@ export default function EventCard({
         movingToHistory={movingToHistory}
       />
 
-      <div className={featured ? "" : "flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center"}>
-        <div className={featured ? "" : "flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center"}>
+      <div className={featured ? "" : "flex min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch"}>
+        <div className={featured ? "" : "flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-stretch"}>
           <div
             className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E7DED2] bg-gradient-to-br from-[#B77E52] via-[#8A543C] to-[#3E2923] text-[#FFF4DE] shadow-[0_2px_6px_rgba(54,39,28,.18)] ${
-              featured ? "h-36 w-full sm:w-56" : "h-28 w-full sm:h-28 sm:w-44"
+              featured
+                ? "h-36 w-full sm:w-56"
+                : "h-28 w-full sm:h-auto sm:w-44 sm:self-stretch"
             }`}
             style={{
               ...safePosterStyle(event.posterUrl),
