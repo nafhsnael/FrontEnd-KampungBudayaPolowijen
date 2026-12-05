@@ -37,7 +37,7 @@ function EventActions({
   movingToHistory: boolean;
 }) {
   return (
-    <div className="absolute right-3 top-3 flex gap-1">
+    <div className="flex min-h-6 justify-end gap-1">
       <button
         type="button"
         onClick={() => onEdit(event)}
@@ -87,9 +87,7 @@ export default function EventCard({
 }) {
   return (
     <article
-      className={`relative rounded-2xl border border-[#DED5C8] bg-[#FFF9EF] p-3 shadow-[0_2px_8px_rgba(54,39,28,.2)] sm:p-4 ${
-        featured ? "" : "flex flex-col gap-3 sm:flex-row sm:items-center"
-      }`}
+      className="flex flex-col gap-3 rounded-2xl border border-[#DED5C8] bg-[#FFF9EF] p-3 shadow-[0_2px_8px_rgba(54,39,28,.2)] sm:p-4"
     >
       <EventActions
         event={event}
@@ -99,68 +97,68 @@ export default function EventCard({
         movingToHistory={movingToHistory}
       />
 
-      <div className={featured ? "" : "flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center"}>
-        <div
-          className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E7DED2] bg-gradient-to-br from-[#B77E52] via-[#8A543C] to-[#3E2923] text-[#FFF4DE] shadow-[0_2px_6px_rgba(54,39,28,.18)] ${
-            featured
-              ? "mb-3 h-36 w-full sm:w-56"
-              : "h-28 w-full sm:mb-0 sm:h-28 sm:w-44"
-          }`}
-          style={{
-            ...safePosterStyle(event.posterUrl),
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          {!event.posterUrl && (
-            <>
-              <div className="absolute inset-2 rounded-lg border border-white/20" />
-              <CalendarDays size={featured ? 36 : 28} strokeWidth={1.2} aria-hidden="true" />
-              <span className="absolute bottom-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-white/80">
-                Kampung Budaya
-              </span>
-            </>
-          )}
-        </div>
-
-        <div className="min-w-0 flex-1 pr-14">
-          <h3 className="text-sm font-bold text-[#3F3029]">{event.name}</h3>
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#F4E7D1] px-2 py-1 text-[8px] text-[#997346]">
-            <CalendarDays size={10} aria-hidden="true" />
-            {formatEventDate(event.eventDate)}
-          </span>
-          <div className="mt-2">
-            <p className="text-[9px] font-semibold text-[#4A342A]">
-              Tentang Kegiatan
-            </p>
-            <p className="mt-1 max-w-xl text-[9px] leading-relaxed text-[#82766D]">
-              {event.description}
-            </p>
+      <div className={featured ? "" : "flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center"}>
+        <div className={featured ? "" : "flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center"}>
+          <div
+            className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E7DED2] bg-gradient-to-br from-[#B77E52] via-[#8A543C] to-[#3E2923] text-[#FFF4DE] shadow-[0_2px_6px_rgba(54,39,28,.18)] ${
+              featured ? "h-36 w-full sm:w-56" : "h-28 w-full sm:h-28 sm:w-44"
+            }`}
+            style={{
+              ...safePosterStyle(event.posterUrl),
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            {!event.posterUrl && (
+              <>
+                <div className="absolute inset-2 rounded-lg border border-white/20" />
+                <CalendarDays size={featured ? 36 : 28} strokeWidth={1.2} aria-hidden="true" />
+                <span className="absolute bottom-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                  Kampung Budaya
+                </span>
+              </>
+            )}
           </div>
 
-          {featured ? (
-            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[9px] text-[#806F62]">
-              <p>
-                <span className="block text-[#9A8B7D]">Kuota</span>
-                <span className="font-semibold text-[#554137]">{event.capacity}</span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-sm font-bold text-[#3F3029]">{event.name}</h3>
+            <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#F4E7D1] px-2 py-1 text-[8px] text-[#997346]">
+              <CalendarDays size={10} aria-hidden="true" />
+              {formatEventDate(event.eventDate)}
+            </span>
+            <div className="mt-2">
+              <p className="text-[9px] font-semibold text-[#4A342A]">
+                Tentang Kegiatan
               </p>
-              <p>
-                <span className="block text-[#9A8B7D]">Harga Tiket</span>
-                <span className="font-semibold text-[#554137]">{event.price}</span>
+              <p className="mt-1 max-w-xl text-[9px] leading-relaxed text-[#82766D]">
+                {event.description}
               </p>
             </div>
-          ) : null}
-        </div>
-      </div>
 
-      {!featured ? (
-        <div className="ml-auto w-full rounded-xl border border-[#E8DCCB] bg-[#FFFDF8] px-4 py-3 text-[9px] shadow-sm sm:mr-2 sm:w-40">
-          <p className="text-[#A68A68]">Kuota</p>
-          <p className="font-semibold text-[#967348]">{event.capacity}</p>
-          <p className="mt-3 text-[#A68A68]">Harga Tiket</p>
-          <p className="font-semibold text-[#967348]">{event.price}</p>
+            {featured ? (
+              <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[9px] text-[#806F62]">
+                <p>
+                  <span className="block text-[#9A8B7D]">Kuota</span>
+                  <span className="font-semibold text-[#554137]">{event.capacity}</span>
+                </p>
+                <p>
+                  <span className="block text-[#9A8B7D]">Harga Tiket</span>
+                  <span className="font-semibold text-[#554137]">{event.price}</span>
+                </p>
+              </div>
+            ) : null}
+          </div>
         </div>
-      ) : null}
+
+        {!featured ? (
+          <div className="ml-auto w-full rounded-xl border border-[#E8DCCB] bg-[#FFFDF8] px-4 py-3 text-[9px] shadow-sm sm:mr-2 sm:w-40">
+            <p className="text-[#A68A68]">Kuota</p>
+            <p className="font-semibold text-[#967348]">{event.capacity}</p>
+            <p className="mt-3 text-[#A68A68]">Harga Tiket</p>
+            <p className="font-semibold text-[#967348]">{event.price}</p>
+          </div>
+        ) : null}
+      </div>
     </article>
   );
 }
