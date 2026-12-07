@@ -12,7 +12,7 @@ import {
   fetchEventItems,
   type EventRecord,
 } from "@/services/admin-content";
-import AdminReviewPanel from "./AdminReviewPanel";
+import AdminDashboardSidebar from "./AdminDashboardSidebar";
 import DashboardUsersSection from "./DashboardUsersSection";
 import type { ReviewSummary } from "@/services/reviews";
 
@@ -155,7 +155,12 @@ export default function AdminDashboardContent() {
           <DashboardUsersSection />
         </main>
 
-        <AdminReviewPanel onSummaryChange={handleReviewSummary} />
+        <AdminDashboardSidebar
+          events={events}
+          eventsLoading={loading}
+          eventsError={eventError}
+          onSummaryChange={handleReviewSummary}
+        />
       </div>
     </section>
   );
