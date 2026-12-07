@@ -1,0 +1,145 @@
+.background {
+  min-height: 100vh;
+  background-color: var(--bg-3);
+  background-image:
+    radial-gradient(
+      circle at 50% 30%,
+      var(--glow-gold) 0%,
+      rgba(201, 160, 74, 0.08) 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(139, 40, 40, 0.35) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(139, 40, 40, 0.35) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0, 0, 0, 0.35) 100%
+    ),
+    linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 200% 200%;
+  background-position: center, center, center, center, 0% 50%;
+  background-attachment: fixed;
+  animation: background-pan 18s ease-in-out infinite;
+}
+
+.logoFloat {
+  width: 64px;
+  height: 94px;
+  margin: 0 auto;
+  animation:
+    logo-float 4s ease-in-out 1.2s infinite,
+    logo-glow 3s ease-in-out 1.2s infinite alternate;
+  will-change: transform, opacity;
+}
+
+.logoEnter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: logo-enter 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.titleEnter {
+  animation: fade-up 0.7s ease-out 0.4s both;
+}
+
+.cardEnter {
+  animation: fade-up 0.7s ease-out 0.7s both;
+}
+
+@keyframes background-pan {
+  0% {
+    background-position: center, center, center, center, 0% 50%;
+  }
+  50% {
+    background-position: center, center, center, center, 100% 50%;
+  }
+  100% {
+    background-position: center, center, center, center, 0% 50%;
+  }
+}
+
+@keyframes logo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes logo-glow {
+  from {
+    filter: drop-shadow(0 0 8px rgba(201, 160, 74, 0.3));
+  }
+  to {
+    filter: drop-shadow(0 0 14px rgba(201, 160, 74, 0.6));
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background {
+    animation: none;
+  }
+
+  .logoFloat {
+    animation: none;
+    filter: none;
+    will-change: auto;
+  }
+
+  .logoEnter {
+    animation: fade-only 0.5s ease-out both;
+    filter: none;
+    transform: none;
+    will-change: opacity;
+  }
+
+  .titleEnter,
+  .cardEnter {
+    animation: fade-only 0.5s ease-out both;
+  }
+}

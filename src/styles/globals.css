@@ -3,6 +3,10 @@
 
 :root {
   --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --bg-1: #6b1f1f;
+  --bg-2: #4a1515;
+  --bg-3: #2b0b0b;
+  --glow-gold: rgba(201, 160, 74, 0.25);
   --admin-button-primary: #4a2a1f;
   --admin-button-primary-hover: #623b2b;
   --admin-button-primary-text: #fff8ec;

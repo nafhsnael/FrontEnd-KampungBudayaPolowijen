@@ -7,6 +7,7 @@ import { Loader2, LockKeyhole, Mail } from "lucide-react";
 import { blobAsset } from "@/lib/blob-assets";
 import { saveAuthSession } from "@/lib/auth/session";
 import { adminLogin } from "@/services/auth";
+import styles from "./AdminLoginSection.module.css";
 
 export default function AdminLoginClient() {
   const router = useRouter();
@@ -44,19 +45,21 @@ export default function AdminLoginClient() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#5a1f1d_0%,#4b1818_48%,#3b1615_100%)] px-5 py-8 text-stone-900">
+    <main className={`flex min-h-screen items-center justify-center overflow-hidden px-5 py-8 text-stone-900 ${styles.background}`}>
       <section className="w-full max-w-[400px] -translate-y-1">
         <header className="mb-7 text-center">
-          <Image
-            src={blobAsset("/images/logok.png")}
-            alt="Logo Kampung Budaya Polowijen"
-            width={86}
-            height={126}
-            priority
-            className="mx-auto h-[94px] w-[64px] object-contain opacity-90"
-          />
+          <div className={styles.logoFloat}>
+            <Image
+              src={blobAsset("/images/logok.png")}
+              alt="Logo Kampung Budaya Polowijen"
+              width={86}
+              height={126}
+              priority
+              className={`mx-auto h-[94px] w-[64px] object-contain opacity-90 ${styles.logoEnter}`}
+            />
+          </div>
           <h1
-            className="mt-1 text-[52px] leading-tight text-[#C99A43] drop-shadow-sm"
+            className={`mt-1 text-[52px] leading-tight text-[#C99A43] drop-shadow-sm ${styles.titleEnter}`}
             style={{ fontFamily: "var(--font-script), cursive", fontWeight: 400 }}
           >
             Login Admin
@@ -69,7 +72,7 @@ export default function AdminLoginClient() {
           </div>
         )}
 
-        <div className="rounded-[18px] border border-white/5 bg-[linear-gradient(135deg,rgba(205,185,173,.30),rgba(238,222,210,.20))] px-10 py-7 shadow-[0_18px_40px_rgba(30,10,8,.18)] backdrop-blur-sm">
+        <div className={`rounded-[18px] border border-white/5 bg-[linear-gradient(135deg,rgba(205,185,173,.30),rgba(238,222,210,.20))] px-10 py-7 shadow-[0_18px_40px_rgba(30,10,8,.18)] backdrop-blur-sm ${styles.cardEnter}`}>
           <form onSubmit={handleSubmit} noValidate>
             <label className="relative block">
               <Mail size={15} className="absolute left-[13px] top-1/2 z-10 -translate-y-1/2 text-[#B7B3A9]" aria-hidden="true" />
