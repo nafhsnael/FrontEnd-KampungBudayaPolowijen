@@ -55,7 +55,10 @@ export default function AdminLoginClient() {
             priority
             className="mx-auto h-[94px] w-[64px] object-contain opacity-90"
           />
-          <h1 className="mt-1 text-[52px] leading-tight text-[#C99A43] drop-shadow-sm font-(--font-script)">
+          <h1
+            className="mt-1 text-[52px] leading-tight text-[#C99A43] drop-shadow-sm"
+            style={{ fontFamily: "var(--font-script), cursive", fontWeight: 400 }}
+          >
             Login Admin
           </h1>
         </header>

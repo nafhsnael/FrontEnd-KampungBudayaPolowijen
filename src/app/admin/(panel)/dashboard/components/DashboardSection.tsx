@@ -71,21 +71,21 @@ export default function AdminDashboardContent() {
   const metrics = [
     {
       label: "Total konten",
-      value: loading ? "—" : String(events.length),
+      value: loading || eventError ? "—" : String(events.length),
       helper: "Kegiatan budaya",
       icon: FileText,
       iconClass: "bg-[#F4EBDD] text-[#9A6E3A]",
     },
     {
       label: "Akan datang",
-      value: loading ? "—" : String(upcomingCount),
+      value: loading || eventError ? "—" : String(upcomingCount),
       helper: "Event terjadwal",
       icon: CalendarDays,
       iconClass: "bg-[#F7EEDC] text-[#B18442]",
     },
     {
       label: "Berlangsung",
-      value: loading ? "—" : String(ongoingCount),
+      value: loading || eventError ? "—" : String(ongoingCount),
       helper: "Event aktif",
       icon: ArrowUpRight,
       iconClass: "bg-[#E8F3E9] text-[#5C8765]",
@@ -129,22 +129,6 @@ export default function AdminDashboardContent() {
               Muat ulang
             </button>
           </header>
-
-          {eventError && (
-            <div
-              role="alert"
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EACCC2] bg-[#FFF3EF] px-3 py-2 text-xs text-[#9B3D32]"
-            >
-              <span>{eventError}</span>
-              <button
-                type="button"
-                onClick={() => void loadEvents()}
-                className="font-semibold underline"
-              >
-                Coba lagi
-              </button>
-            </div>
-          )}
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {metrics.map(({ label, value, helper, icon: Icon, iconClass }) => (
