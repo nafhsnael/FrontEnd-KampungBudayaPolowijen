@@ -28,6 +28,7 @@ type FormKey =
   | "name"
   | "description"
   | "category"
+  | "whatsappNumber"
   | "price"
   | "imageUrl"
   | "eventDate"
@@ -40,7 +41,16 @@ type CatalogFormState = FormState & { customCategory: string };
 type FieldDefinition = {
   key: FormKey;
   label: string;
-  type: "text" | "url" | "number" | "date" | "textarea" | "status" | "file" | "category";
+  type:
+    | "text"
+    | "tel"
+    | "url"
+    | "number"
+    | "date"
+    | "textarea"
+    | "status"
+    | "file"
+    | "category";
   required?: boolean;
 };
 
@@ -56,6 +66,7 @@ const SECTION_CONFIG: Record<
     fields: [
       { key: "name", label: "Nama UMKM", type: "text", required: true },
       { key: "category", label: "Jenis usaha", type: "category", required: true },
+      { key: "whatsappNumber", label: "Nomor WhatsApp", type: "tel" },
       { key: "description", label: "Deskripsi", type: "textarea" },
       { key: "imageUrl", label: "Upload gambar (opsional)", type: "file" },
     ],
@@ -93,6 +104,8 @@ function makeFormState(section: CatalogSection, item?: CatalogRecord): CatalogFo
         : OTHER_CATEGORY_VALUE
       : "",
     customCategory: savedCategory && !isStandardCategory ? savedCategory : "",
+    whatsappNumber:
+      item && "category" in item ? item.whatsappNumber ?? "" : "",
     price: item && "price" in item ? String(item.price) : "",
     imageUrl: item && "imageUrl" in item ? item.imageUrl ?? "" : "",
     eventDate: item && "eventDate" in item ? item.eventDate : "",
@@ -266,6 +279,7 @@ function CatalogManager({ section }: { section: CatalogSection }) {
           section === "umkm" && form.category === OTHER_CATEGORY_VALUE
             ? form.customCategory.trim()
             : form.category.trim(),
+        whatsappNumber: form.whatsappNumber.trim() || null,
         eventDate: form.eventDate,
         capacity: form.capacity.trim(),
         status: form.status,

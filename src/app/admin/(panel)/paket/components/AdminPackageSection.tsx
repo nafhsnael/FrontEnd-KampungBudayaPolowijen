@@ -429,7 +429,7 @@ function DeleteModal({
 /* ---------- Carousel ---------- */
 
 const CARD_STEP = 248; // jarak antar kartu (px) saat digeser
-const ANIM_MS = 380;
+const ANIM_MS = 480;
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const clamp = (n: number, min: number, max: number) =>

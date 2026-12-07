@@ -9,6 +9,7 @@ export type UmkmRecord = {
   description: string;
   price: number;
   imageUrl: string | null;
+  whatsappNumber?: string | null;
 };
 
 export type EventRecord = {
@@ -60,6 +61,7 @@ export type CatalogFormData = {
   duration?: string;
   price: number | string;
   imageUrl?: string | null;
+  whatsappNumber?: string | null;
   posterUrl?: string | null;
   status?: string;
   isActive?: boolean;
@@ -154,6 +156,7 @@ function parseUmkm(value: unknown): UmkmRecord {
     description: text(item.description),
     price: numberValue(item.price),
     imageUrl: nullableText(item.imageUrl),
+    whatsappNumber: nullableText(item.whatsappNumber),
   };
 }
 
@@ -222,6 +225,7 @@ export async function saveUmkmItem(
   payload.set("category", data.category ?? "");
   payload.set("description", data.description);
   payload.set("price", String(Number(data.price)));
+  payload.set("whatsappNumber", data.whatsappNumber ?? "");
   if (imageFile) {
     payload.set("image", imageFile);
   } else if (data.imageUrl) {
