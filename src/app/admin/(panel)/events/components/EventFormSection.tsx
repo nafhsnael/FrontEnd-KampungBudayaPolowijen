@@ -2,10 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { X } from "lucide-react";
-import type { CatalogFormData, EventRecord } from "@/services/admin-content";
+import type { CatalogFormData, EventIconKey, EventRecord } from "@/services/admin-content";
 
 type EventFormState = {
   name: string;
+  iconKey: EventIconKey;
   eventDate: string;
   description: string;
   capacity: string;
@@ -16,6 +17,7 @@ type EventFormState = {
 function makeFormState(event: EventRecord | null): EventFormState {
   return {
     name: event?.name ?? "",
+    iconKey: event?.iconKey ?? "event",
     eventDate: event?.eventDate.slice(0, 10) ?? "",
     description: event?.description ?? "",
     capacity: event?.capacity ?? "",
@@ -44,7 +46,10 @@ export default function EventFormSection({
 
   if (!isOpen) return null;
 
-  function updateField(key: keyof EventFormState, value: string) {
+  function updateField<Key extends keyof EventFormState>(
+    key: Key,
+    value: EventFormState[Key],
+  ) {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
@@ -98,6 +103,21 @@ export default function EventFormSection({
               onChange={(eventChange) => updateField("name", eventChange.target.value)}
               className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-sm text-[#4A342A] outline-none focus:border-[#C49A4A]"
             />
+          </label>
+
+          <label className="block">
+            <span className="mb-1 block text-xs text-[#75685F]">Ikon kategori</span>
+            <select
+              value={form.iconKey}
+              onChange={(eventChange) => updateField("iconKey", eventChange.target.value as EventIconKey)}
+              className="h-9 w-full rounded-md border border-[#E2D9CB] bg-white px-3 text-sm text-[#4A342A] outline-none focus:border-[#C49A4A]"
+            >
+              <option value="event">Acara</option>
+              <option value="theater">Seni &amp; topeng</option>
+              <option value="dance">Tari</option>
+              <option value="craft">Kerajinan</option>
+              <option value="community">Komunitas</option>
+            </select>
           </label>
 
           <label className="block">

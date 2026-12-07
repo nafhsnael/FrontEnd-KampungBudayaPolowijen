@@ -1,9 +1,17 @@
 import { getApiErrorMessage } from "@/lib/api-error.mjs";
 import { apiUrl } from "@/lib/api-url";
-import type { EventRecord, UmkmRecord } from "@/services/admin-content";
+import type { EventIconKey, EventRecord, UmkmRecord } from "@/services/admin-content";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isEventIconKey(value: unknown): value is EventIconKey {
+  return value === "event" ||
+    value === "theater" ||
+    value === "dance" ||
+    value === "craft" ||
+    value === "community";
 }
 
 function parseUmkm(value: unknown): UmkmRecord {
@@ -66,6 +74,7 @@ export async function fetchPublicEventItems(): Promise<EventRecord[]> {
     return {
       id: value.id,
       name: value.name,
+      iconKey: isEventIconKey(value.iconKey) ? value.iconKey : "event",
       description: typeof value.description === "string" ? value.description : "",
       eventDate: value.eventDate,
       capacity: typeof value.capacity === "string" ? value.capacity : "",

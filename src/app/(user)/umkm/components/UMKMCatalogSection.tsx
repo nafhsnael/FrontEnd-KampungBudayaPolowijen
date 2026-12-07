@@ -10,12 +10,6 @@ import { useFavoriteIds } from "@/hooks/use-favorite-ids";
 
 type ViewMode = "home" | "grid" | "detail";
 
-const currencyFormatter = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
-
 type UMKMCatalogSectionProps = {
   products: Product[];
   loading: boolean;
@@ -52,7 +46,6 @@ export default function UMKMPage({
   const productImage = selectedProduct?.image;
   const productDescription =
     selectedProduct?.description ?? "";
-  const productPrice = selectedProduct?.price ?? 0;
   const gallery =
     selectedProduct?.gallery?.length ? selectedProduct.gallery : [];
 
@@ -64,14 +57,12 @@ export default function UMKMPage({
             name={productName}
             image={productImage}
             description={productDescription}
-            price={productPrice}
             gallery={gallery}
             quantity={quantity}
             isFavorite={selectedProduct ? favoriteIds.includes(selectedProduct.id) : false}
             onBack={() => setViewMode("grid")}
             onToggleFavorite={() => selectedProduct && toggleFavorite(selectedProduct.id)}
             onQuantityChange={setQuantity}
-            formatPrice={(price) => currencyFormatter.format(price)}
           />
         ) : (
           <>

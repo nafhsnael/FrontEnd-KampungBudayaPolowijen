@@ -14,6 +14,7 @@ export type UmkmRecord = {
 export type EventRecord = {
   id: string;
   name: string;
+  iconKey: EventIconKey;
   description: string;
   eventDate: string;
   capacity: string;
@@ -21,6 +22,8 @@ export type EventRecord = {
   posterUrl: string | null;
   status: string;
 };
+
+export type EventIconKey = "event" | "theater" | "dance" | "craft" | "community";
 
 export type PackageRecord = {
   id: string;
@@ -50,6 +53,7 @@ export type RoutineScheduleFormData = Omit<RoutineScheduleRecord, "id">;
 export type CatalogFormData = {
   name: string;
   description: string;
+  iconKey?: EventIconKey;
   category?: string;
   eventDate?: string;
   capacity?: string;
@@ -156,9 +160,11 @@ function parseUmkm(value: unknown): UmkmRecord {
 function parseEvent(value: unknown): EventRecord {
   const item = requireRecord(value, "Data event dari server tidak valid.");
   const eventDate = text(item.eventDate);
+  const iconKey = text(item.iconKey);
   return {
     id: text(item.id),
     name: text(item.name),
+    iconKey: isEventIconKey(iconKey) ? iconKey : "event",
     description: text(item.description),
     eventDate: eventDate.match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? eventDate,
     capacity: text(item.capacity),
@@ -166,6 +172,10 @@ function parseEvent(value: unknown): EventRecord {
     posterUrl: nullableText(item.posterUrl),
     status: text(item.status, "Upcoming"),
   };
+}
+
+function isEventIconKey(value: string): value is EventIconKey {
+  return ["event", "theater", "dance", "craft", "community"].includes(value);
 }
 
 function parsePackage(value: unknown): PackageRecord {
@@ -246,6 +256,7 @@ export async function saveEventItem(
   const payload = new FormData();
   payload.set("name", data.name);
   payload.set("description", data.description);
+  payload.set("iconKey", data.iconKey ?? "event");
   payload.set("eventDate", data.eventDate ?? "");
   payload.set("capacity", data.capacity ?? "");
   payload.set("price", String(data.price ?? ""));

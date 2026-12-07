@@ -75,9 +75,6 @@ export default function FavoriteProductsSection({
             {product.category && (
               <p className="mt-1 text-[10px] text-white/70">{product.category}</p>
             )}
-            <p className="mt-1 text-xs font-semibold text-[#C49A4A]">
-              Rp{product.price.toLocaleString("id-ID")}
-            </p>
           </div>
         </article>
       ))}

@@ -60,9 +60,6 @@ export default function UmkmDetailSection({ id }: { id: string }) {
                   <Image src={record.imageUrl} alt={record.name} fill className="object-cover" />
                 </div>
               )}
-              <p className="mt-4 text-xl font-bold text-[#9B3D32]">
-                {new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(record.price)}
-              </p>
               <p className="mt-3 whitespace-pre-wrap text-stone-600">{record.description || "Belum ada deskripsi."}</p>
             </header>
           </>

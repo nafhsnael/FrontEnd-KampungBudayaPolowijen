@@ -24,7 +24,6 @@ export default function ProductCard({ product, isFavorite = false, onToggleFavor
       <div className="space-y-1 p-3">
         <h3 className="truncate text-sm font-bold">{product.name}</h3>
         {product.category && <p className="text-[10px] text-white/70">{product.category}</p>}
-        <p className="text-xs font-semibold text-[#f0c978]">Rp{product.price.toLocaleString("id-ID")}</p>
       </div>
     </article>
   );

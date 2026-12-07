@@ -5,28 +5,24 @@ type ProductDetailSectionProps = {
   name: string;
   image?: string;
   description: string;
-  price: number;
   gallery: string[];
   quantity: number;
   isFavorite: boolean;
   onBack: () => void;
   onToggleFavorite: () => void;
   onQuantityChange: (quantity: number) => void;
-  formatPrice: (price: number) => string;
 };
 
 export default function ProductDetailSection({
   name,
   image,
   description,
-  price,
   gallery,
   quantity,
   isFavorite,
   onBack,
   onToggleFavorite,
   onQuantityChange,
-  formatPrice,
 }: ProductDetailSectionProps) {
   return (
     <section className="animate-fade-in">
@@ -82,7 +78,6 @@ export default function ProductDetailSection({
               <Heart size={20} fill={isFavorite ? "currentColor" : "none"} />
             </button>
           </div>
-          <p className="mt-1 text-lg font-bold text-[#9B3D32]">{formatPrice(price)}</p>
         </div>
         <p className="text-sm leading-6 text-[#6d554a]">{description}</p>
         <div className="flex items-center justify-between border-y border-[#ead7b8] py-4">
