@@ -82,157 +82,10 @@ function toCapacity(value: string): string {
   return /^\d+$/.test(capacity) ? `${capacity} orang` : capacity;
 }
 
-const PAYMENT_METHODS = [
-  "BCA",
-  "Mandiri",
-  "BRI",
-  "GoPay",
-  "OVO",
-  "DANA",
-  "QRIS",
-  "Bayar di lokasi",
-];
-
 type ModalState =
-  | { type: "order" | "edit" | "delete"; id: string }
+  | { type: "edit" | "delete"; id: string }
   | { type: "create" }
   | null;
-
-/* ---------- Booking modal (Dapatkan Paket) ---------- */
-
-function BookingModal({
-  pkg,
-  onClose,
-}: {
-  pkg: VisitPackage;
-  onClose: () => void;
-}) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [date, setDate] = useState("");
-  const [participants, setParticipants] = useState("");
-  const [payment, setPayment] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  const isValid =
-    name.trim() && phone.trim() && date && participants.trim() && payment;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!isValid) return;
-    setError("API pemesanan belum tersedia. Pesanan belum dikirim.");
-  };
-
-  return (
-    <Modal
-      onClose={onClose}
-      title={
-        <span className="block">
-          Pemesanan Paket {pkg.name}
-          <span className="mt-0.5 block text-xs font-semibold text-[#8a5a2b]">
-            {pkg.price}
-          </span>
-        </span>
-      }
-    >
-      <form onSubmit={handleSubmit} className="space-y-3">
-        {error && (
-          <p role="alert" className="rounded-md bg-[#FFF0ED] px-3 py-2 text-xs text-[#9B3D32]">
-            {error}
-          </p>
-        )}
-        <div>
-          <label htmlFor="booking-name" className={labelClass}>
-            Nama pemesan
-          </label>
-          <input
-            id="booking-name"
-            className={inputClass}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            autoFocus
-          />
-        </div>
-
-        <div>
-          <label htmlFor="booking-phone" className={labelClass}>
-            No. WhatsApp
-          </label>
-          <input
-            id="booking-phone"
-            type="tel"
-            inputMode="tel"
-            className={inputClass}
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="booking-date" className={labelClass}>
-              Tanggal kunjungan
-            </label>
-            <input
-              id="booking-date"
-              type="date"
-              className={inputClass}
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
-          </div>
-          <div>
-            <label htmlFor="booking-count" className={labelClass}>
-              Jumlah peserta
-            </label>
-            <input
-              id="booking-count"
-              type="number"
-              min={1}
-              className={inputClass}
-              value={participants}
-              onChange={(e) => setParticipants(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <fieldset>
-          <legend className={labelClass}>Metode pembayaran</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {PAYMENT_METHODS.map((method) => (
-              <label
-                key={method}
-                className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2.5 text-xs text-[#3b2a22] transition ${
-                  payment === method
-                    ? "border-[#B8933F] bg-[#B8933F]/10"
-                    : "border-[#E7D9C4] bg-white hover:border-[#B8933F]/60"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="payment"
-                  value={method}
-                  checked={payment === method}
-                  onChange={() => setPayment(method)}
-                  className="accent-[#4A2A20]"
-                />
-                {method}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <button
-          type="submit"
-          disabled={!isValid}
-          className="mt-2 w-full rounded-lg bg-[#B8933F] py-2.5 text-sm font-semibold text-white transition hover:bg-[#a38235] disabled:cursor-not-allowed disabled:bg-[#E6CFA0] disabled:text-white/80"
-        >
-          Konfirmasi pesanan
-        </button>
-      </form>
-    </Modal>
-  );
-}
 
 /* ---------- Edit / create modal ---------- */
 
@@ -484,7 +337,6 @@ function PackageCard({
   style,
   hidden,
   onSelect,
-  onOrder,
   onEdit,
   onDelete,
 }: {
@@ -493,7 +345,6 @@ function PackageCard({
   style: React.CSSProperties;
   hidden: boolean;
   onSelect: () => void;
-  onOrder: () => void;
   onEdit: () => void;
   onDelete: () => void;
 }) {
@@ -571,14 +422,7 @@ function PackageCard({
       )}
 
       {isCenter && (
-        <div className="mt-6 space-y-2">
-          <button
-            type="button"
-            onClick={onOrder}
-            className="w-full rounded-lg bg-[#B8933F] py-2 text-xs font-semibold text-white transition hover:bg-[#a38235] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Dapatkan Paket
-          </button>
+        <div className="mt-6">
           <button
             type="button"
             onClick={onEdit}
@@ -941,7 +785,6 @@ export default function AdminPackageSection() {
                     pointerEvents: opacity < 0.4 ? "none" : "auto",
                   }}
                   onSelect={() => selectCard(rel)}
-                  onOrder={() => setModal({ type: "order", id: pkg.id })}
                   onEdit={() => setModal({ type: "edit", id: pkg.id })}
                   onDelete={() => setModal({ type: "delete", id: pkg.id })}
                 />
@@ -951,10 +794,6 @@ export default function AdminPackageSection() {
 
           {total > 1 && <ArrowButton direction="next" onClick={() => go(1)} />}
         </div>
-      )}
-
-      {modal?.type === "order" && modalPackage && (
-        <BookingModal pkg={modalPackage} onClose={closeModal} />
       )}
 
       {modal?.type === "edit" && modalPackage && (
