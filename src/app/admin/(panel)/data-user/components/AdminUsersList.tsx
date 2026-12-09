@@ -23,13 +23,13 @@ export default function AdminUsersList<T extends AdminUserRowData>({
 }: AdminUsersListProps<T>) {
   return (
     <div className="bg-white">
-      <div className="min-w-[690px]">
+      <div className="min-w-[800px]">
         {isLoading ? (
-          <p className="px-5 py-10 text-center text-[10px] text-[#827970]">Memuat data user...</p>
+          <p className="px-5 py-10 text-center text-sm text-[#827970]">Memuat data user...</p>
         ) : error ? (
-          <p className="px-5 py-10 text-center text-[10px] text-[#AD5145]" role="alert">{error}</p>
+          <p className="px-5 py-10 text-center text-sm text-[#AD5145]" role="alert">{error}</p>
         ) : users.length === 0 ? (
-          <p className="px-5 py-10 text-center text-[10px] text-[#827970]">{emptyMessage}</p>
+          <p className="px-5 py-10 text-center text-sm text-[#827970]">{emptyMessage}</p>
         ) : (
           users.map((user, index) => (
             <UserRowItem

@@ -162,7 +162,7 @@ export default function AdminDashboardSidebar({
       <section className={cardClass}>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A35C43]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#A35C43]">
               Suara pengunjung
             </p>
             <h2 className="mt-1 text-base font-bold text-[#4A2E23]">
@@ -193,13 +193,13 @@ export default function AdminDashboardSidebar({
 
         <div className="mt-4 rounded-xl bg-[#FBF7F0] px-3 py-2">
           <div className="mb-1 flex items-center justify-between">
-            <p className="text-[10px] font-semibold text-[#715B4A]">
+            <p className="text-xs font-semibold text-[#715B4A]">
               Tren 7 hari terakhir
             </p>
-            <span className="text-[9px] text-[#A1968B]">ulasan/hari</span>
+            <span className="text-xs text-[#A1968B]">ulasan/hari</span>
           </div>
           {summaryError ? (
-            <div role="alert" className="py-4 text-center text-[10px] text-[#9B3D32]">
+            <div role="alert" className="py-4 text-center text-sm text-[#9B3D32]">
               <p>{summaryError}</p>
               <button
                 type="button"
@@ -228,13 +228,13 @@ export default function AdminDashboardSidebar({
                   strokeLinejoin="round"
                 />
               </svg>
-              <div className="flex justify-between text-[8px] text-[#A1968B]">
+              <div className="flex justify-between text-xs text-[#A1968B]">
                 <span>{chartData[0].date.slice(5)}</span>
                 <span>{chartData[chartData.length - 1].date.slice(5)}</span>
               </div>
             </>
           ) : (
-            <p className="py-6 text-center text-[10px] text-[#9A8B7D]">
+            <p className="py-6 text-center text-sm text-[#9A8B7D]">
               {summaryLoading ? "Memuat tren ulasan..." : "Belum ada data tren."}
             </p>
           )}
@@ -245,7 +245,7 @@ export default function AdminDashboardSidebar({
         <header className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-[#4A2E23]">3 UMKM</h2>
-            <p className="mt-0.5 text-[10px] text-[#918477]">
+            <p className="mt-0.5 text-xs text-[#918477]">
               Data UMKM terbaru
             </p>
           </div>
@@ -261,7 +261,7 @@ export default function AdminDashboardSidebar({
         </header>
 
         {umkmError ? (
-          <div role="alert" className="mt-3 rounded-xl bg-[#FBF7F0] p-3 text-[10px] text-[#9B3D32]">
+          <div role="alert" className="mt-3 rounded-xl bg-[#FBF7F0] p-3 text-sm text-[#9B3D32]">
             <p>{umkmError}</p>
             <button
               type="button"
@@ -298,7 +298,7 @@ export default function AdminDashboardSidebar({
                     <span className="block truncate text-xs font-semibold text-[#4A2E23]">
                       {item.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-[10px] text-[#918477]">
+                    <span className="mt-0.5 block truncate text-xs text-[#918477]">
                       {item.category || "UMKM"}
                     </span>
                   </span>
@@ -316,7 +316,7 @@ export default function AdminDashboardSidebar({
           </span>
           <div>
             <h2 className="text-sm font-bold text-[#4A2E23]">Event terdekat</h2>
-            <p className="text-[10px] text-[#918477]">Agenda mendatang</p>
+            <p className="text-xs text-[#918477]">Agenda mendatang</p>
           </div>
         </header>
 
@@ -330,14 +330,14 @@ export default function AdminDashboardSidebar({
           </p>
         ) : nearestEvent ? (
           <article className="mt-3 rounded-xl bg-[#FBF7F0] p-3">
-            <span className="inline-flex rounded-full bg-[#F4E7D1] px-2 py-1 text-[9px] font-medium text-[#997346]">
+            <span className="inline-flex rounded-full bg-[#F4E7D1] px-2 py-1 text-xs font-medium text-[#997346]">
               {formatEventDate(nearestEvent.eventDate)}
             </span>
             <h3 className="mt-2 text-sm font-bold text-[#4A2E23]">
               {nearestEvent.name}
             </h3>
             {nearestEvent.description && (
-              <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-[#73665A]">
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#73665A]">
                 {nearestEvent.description}
               </p>
             )}

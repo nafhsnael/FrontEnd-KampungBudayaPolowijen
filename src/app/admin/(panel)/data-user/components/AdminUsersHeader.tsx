@@ -29,11 +29,11 @@ export default function AdminUsersHeader({
           <UsersRound size={15} aria-hidden="true" />
         </span>
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-[0.12em] text-[#BD8660]">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#BD8660]">
             Manajemen Pengguna
           </p>
-          <h1 className="text-[13px] font-bold text-[#4A342A]">Data User</h1>
-          <p className="mt-0.5 text-[8px] text-[#9A9087]">
+          <h1 className="text-lg font-bold text-[#4A342A]">Data User</h1>
+          <p className="mt-0.5 text-xs text-[#9A9087]">
             Ringkasan akun dan hak akses
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function AdminUsersHeader({
             value={searchTerm}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Cari user..."
-            className="w-full bg-transparent text-[9px] text-[#3D2018] outline-none placeholder:text-[#A59D94] sm:w-32"
+            className="w-full bg-transparent text-sm text-[#3D2018] outline-none placeholder:text-[#A59D94] sm:w-40"
           />
         </label>
         <label className="flex items-center gap-1.5 rounded-full border border-[#E7DED2] bg-[#FFFCF7] px-2.5 py-1.5 text-[#827970]">
@@ -59,14 +59,14 @@ export default function AdminUsersHeader({
             onChange={(event) =>
               onStatusFilterChange(event.target.value as StatusFilter)
             }
-            className="max-w-[82px] bg-transparent text-[9px] text-[#71685F] outline-none"
+            className="max-w-[110px] bg-transparent text-sm text-[#71685F] outline-none"
           >
             <option value="Semua">Semua</option>
             <option value="Aktif">Aktif</option>
             <option value="Suspended">Suspended</option>
           </select>
         </label>
-        <span className="w-fit text-[8px] text-[#8A8178]">
+        <span className="w-fit text-xs text-[#8A8178]">
           {isLoading
             ? "Memuat..."
             : visibleCount === totalCount

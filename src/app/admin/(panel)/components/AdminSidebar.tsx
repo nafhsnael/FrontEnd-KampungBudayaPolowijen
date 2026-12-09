@@ -180,14 +180,14 @@ export default function AdminSidebar() {
                 type="button"
                 autoFocus
                 onClick={() => setLogoutConfirmOpen(false)}
-                className="rounded-full border border-[#D1C7BD] px-5 py-2.5 text-xs font-semibold text-[#6D5D53] transition hover:bg-white"
+                className="rounded-full border border-[#D1C7BD] px-5 py-2.5 text-sm font-semibold text-[#6D5D53] transition hover:bg-white"
               >
                 Batal
               </button>
               <Link
                 href="/admin/logout"
                 onClick={() => setLogoutConfirmOpen(false)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF4D4D] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#E83F3F]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FF4D4D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#E83F3F]"
               >
                 <LogOut size={14} aria-hidden="true" />
                 Ya, Logout
@@ -242,7 +242,7 @@ export default function AdminSidebar() {
           background: transparent;
           color: #FF7770;
           cursor: pointer;
-          font: 500 12px Poppins, sans-serif;
+          font: 500 14px Poppins, sans-serif;
           transition: background .2s,color .2s,border-color .2s;
         }
 
@@ -288,7 +288,7 @@ export default function AdminSidebar() {
             background: transparent;
             color: #fff8ec;
             cursor: pointer;
-            font: 500 12px Poppins, sans-serif;
+            font: 500 14px Poppins, sans-serif;
           }
 
           .menu-toggle:hover { background:rgba(250,243,224,.1); }
@@ -359,7 +359,7 @@ export default function AdminSidebar() {
           .logout-link {
             min-height: 48px;
             margin: auto 18px 4px;
-            font-size: 12px;
+            font-size: 14px;
           }
 
           .admin-sidebar-backdrop {

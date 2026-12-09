@@ -113,11 +113,11 @@ export default function DashboardUsersSection() {
               <UsersRound size={17} aria-hidden="true" />
             </span>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#A35C43]">
+              <p className="text-xs font-bold uppercase tracking-[0.13em] text-[#A35C43]">
                 Akun dan akses
               </p>
-              <h2 className="text-sm font-bold text-[#4A2E23]">Data User</h2>
-              <p className="mt-0.5 text-[10px] text-[#91867E]">
+              <h2 className="text-lg font-bold text-[#4A2E23]">Data User</h2>
+              <p className="mt-0.5 text-sm text-[#91867E]">
                 Hanya melihat informasi pengguna; perubahan tidak tersedia di sini.
               </p>
             </div>
@@ -127,7 +127,7 @@ export default function DashboardUsersSection() {
             onClick={refresh}
             disabled={loading}
             aria-label="Muat ulang data user"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E8DED0] px-3 py-2 text-[10px] font-semibold text-[#715B4A] hover:bg-[#FBF7F0] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#E8DED0] px-3 py-2 text-sm font-semibold text-[#715B4A] hover:bg-[#FBF7F0] disabled:opacity-50"
           >
             <RefreshCw
               size={13}
@@ -151,7 +151,7 @@ export default function DashboardUsersSection() {
               value={search}
               onChange={(event) => changeSearch(event.target.value)}
               placeholder="Cari nama, email, username..."
-              className="h-9 w-full rounded-lg border border-[#E8DED0] bg-white pl-9 pr-3 text-[10px] text-[#4A2E23] outline-none focus:border-[#B9945A]"
+              className="h-10 w-full rounded-lg border border-[#E8DED0] bg-white pl-9 pr-3 text-sm text-[#4A2E23] outline-none focus:border-[#B9945A]"
             />
           </label>
           <div className="flex gap-2">
@@ -160,7 +160,7 @@ export default function DashboardUsersSection() {
               <select
                 value={role}
                 onChange={(event) => changeRole(event.target.value)}
-                className="h-9 rounded-lg border border-[#E8DED0] bg-white px-2 text-[10px] text-[#715B4A] outline-none focus:border-[#B9945A]"
+                className="h-10 rounded-lg border border-[#E8DED0] bg-white px-2 text-sm text-[#715B4A] outline-none focus:border-[#B9945A]"
               >
                 <option value="Semua">Semua akses</option>
                 <option value="admin">Admin</option>
@@ -172,7 +172,7 @@ export default function DashboardUsersSection() {
               <select
                 value={status}
                 onChange={(event) => changeStatus(event.target.value)}
-                className="h-9 rounded-lg border border-[#E8DED0] bg-white px-2 text-[10px] text-[#715B4A] outline-none focus:border-[#B9945A]"
+                className="h-10 rounded-lg border border-[#E8DED0] bg-white px-2 text-sm text-[#715B4A] outline-none focus:border-[#B9945A]"
               >
                 <option value="Semua">Semua status</option>
                 <option value="Aktif">Aktif</option>
@@ -185,7 +185,7 @@ export default function DashboardUsersSection() {
         {error && (
           <div
             role="alert"
-            className="mx-4 mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EACCC2] bg-[#FFF3EF] px-3 py-2 text-xs text-[#9B3D32]"
+            className="mx-4 mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#EACCC2] bg-[#FFF3EF] px-3 py-2 text-sm text-[#9B3D32]"
           >
             <span>{error}</span>
             <button type="button" onClick={refresh} className="font-semibold underline">
@@ -195,8 +195,8 @@ export default function DashboardUsersSection() {
         )}
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[650px] text-left">
-            <thead className="border-b border-[#F0EBE5] bg-[#FFFCF8] text-[9px] text-[#958A81]">
+          <table className="w-full min-w-[800px] text-left">
+            <thead className="border-b border-[#F0EBE5] bg-[#FFFCF8] text-xs text-[#958A81]">
               <tr>
                 <th className="px-4 py-3 font-medium">Nama pengguna</th>
                 <th className="px-3 py-3 font-medium">Email</th>
@@ -209,14 +209,14 @@ export default function DashboardUsersSection() {
             <tbody className="divide-y divide-[#F2EEE9]">
               {loading && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-xs text-[#8D8278]">
+                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#8D8278]">
                     Memuat data user...
                   </td>
                 </tr>
               )}
               {!loading && !error && users.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-xs text-[#8D8278]">
+                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#8D8278]">
                     Belum ada data user yang sesuai.
                   </td>
                 </tr>
@@ -225,10 +225,10 @@ export default function DashboardUsersSection() {
                 users.map((user) => {
                   const name = user.fullName || user.username || "Nama belum tersedia";
                   return (
-                    <tr key={user.id} className="text-[10px] text-[#685A51] hover:bg-[#FFFCF7]">
+                    <tr key={user.id} className="text-sm text-[#685A51] hover:bg-[#FFFCF7]">
                       <td className="px-4 py-3">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4EBDD] text-[10px] font-bold text-[#9A6E3A]">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EBDD] text-sm font-bold text-[#9A6E3A]">
                             {name.slice(0, 1).toLocaleUpperCase("id-ID")}
                           </span>
                           <span className="truncate font-semibold text-[#4A342A]">{name}</span>
@@ -242,13 +242,13 @@ export default function DashboardUsersSection() {
                         <span className="block font-medium text-[#4A342A]">
                           {roleLabel(user)}
                         </span>
-                        <span className="mt-0.5 block text-[9px] text-[#91867E]">
+                        <span className="mt-0.5 block text-xs text-[#91867E]">
                           {accessLabel(user)}
                         </span>
                       </td>
                       <td className="px-3 py-3">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-semibold ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
                             user.status === "Aktif"
                               ? "bg-[#E8F3E9] text-[#4C7955]"
                               : "bg-[#FCE9E8] text-[#AD334A]"
@@ -279,7 +279,7 @@ export default function DashboardUsersSection() {
           </table>
         </div>
 
-        <footer className="flex items-center justify-between gap-3 border-t border-[#EFE9E1] px-4 py-3 text-[9px] text-[#8A8178]">
+        <footer className="flex items-center justify-between gap-3 border-t border-[#EFE9E1] px-4 py-3 text-xs text-[#8A8178]">
           <p aria-live="polite">
             Halaman {page} dari {totalPages}
             {pagination ? ` · ${pagination.total} pengguna` : ""}
@@ -329,7 +329,7 @@ export default function DashboardUsersSection() {
           >
             <header className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#A35C43]">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#A35C43]">
                   Detail pengguna
                 </p>
                 <h2 id="dashboard-user-title" className="mt-1 text-lg font-bold text-[#4A2E23]">

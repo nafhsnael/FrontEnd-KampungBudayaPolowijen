@@ -287,7 +287,7 @@ export default function AdminUsersPage() {
       )}
 
       <div className="overflow-x-auto">
-        <div className="hidden min-w-[690px] grid-cols-[24px_minmax(95px,1.1fr)_minmax(125px,1.35fr)_minmax(90px,1fr)_minmax(60px,.7fr)_minmax(72px,.8fr)_70px] items-center gap-1.5 border-b border-[#F0EBE5] bg-white px-3 py-2 text-[7px] font-semibold uppercase tracking-wide text-[#958A81] md:grid">
+        <div className="hidden min-w-[800px] grid-cols-[32px_minmax(120px,1.1fr)_minmax(190px,1.5fr)_minmax(120px,1fr)_minmax(76px,.7fr)_minmax(90px,.8fr)_100px] items-center gap-2 border-b border-[#F0EBE5] bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#958A81] md:grid">
           <span>No</span>
           <span>Role</span>
           <span>Email</span>

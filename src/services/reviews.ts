@@ -2,10 +2,13 @@ import { getApiErrorMessage } from "@/lib/api-error.mjs";
 import { getAuthSession } from "@/lib/auth/session";
 import { apiUrl } from "@/lib/api-url";
 
+export type ReviewCategory = "umkm" | "event" | "paket_kunjungan";
+
 export type ReviewRecord = {
   id: string;
   name: string;
   avatarUrl: string | null;
+  category: ReviewCategory | null;
   rating: number;
   comment: string;
   createdAt: string;
@@ -43,10 +46,21 @@ function parseReview(value: unknown): ReviewRecord {
   if (rating < 1 || rating > 5) {
     throw new Error("Rating ulasan dari server tidak valid.");
   }
+  const category = value.category;
+  if (
+    category !== null &&
+    category !== undefined &&
+    category !== "umkm" &&
+    category !== "event" &&
+    category !== "paket_kunjungan"
+  ) {
+    throw new Error("Kategori ulasan dari server tidak valid.");
+  }
   return {
     id: value.id,
     name: typeof value.name === "string" ? value.name : "Pengunjung",
     avatarUrl: typeof value.avatarUrl === "string" ? value.avatarUrl : null,
+    category: category ?? null,
     rating,
     comment: typeof value.comment === "string" ? value.comment : "",
     createdAt: typeof value.createdAt === "string" ? value.createdAt : "",
@@ -133,6 +147,28 @@ export async function fetchReviewPage(
     total: requireNumber(meta.total, "Jumlah ulasan dari server tidak valid."),
     hasMore: meta.hasMore === true,
   };
+}
+
+export async function createReview(input: {
+  category: ReviewCategory;
+  rating: number;
+  comment: string;
+}): Promise<ReviewRecord> {
+  const session = getAuthSession();
+  if (!session?.accessToken || session.role !== "user") {
+    throw new Error("Silakan masuk sebagai pengunjung untuk mengirim ulasan.");
+  }
+
+  const { data } = await requestData(
+    "/api/reviews",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+    "Gagal mengirim ulasan.",
+  );
+  return parseReview(data);
 }
 
 export async function fetchAllReviews(): Promise<ReviewRecord[]> {
