@@ -15,11 +15,19 @@ import {
 } from "@/services/admin-content";
 import {
   fetchReviewSummary,
+  fetchReviewPage,
+  type ReviewRecord,
   type ReviewSummary,
 } from "@/services/reviews";
 
 const cardClass =
   "rounded-2xl border border-[#E8DED0] bg-white p-4 shadow-[0_2px_10px_rgba(74,46,35,.06)]";
+
+const reviewCategories = {
+  umkm: "UMKM",
+  event: "Event",
+  paket_kunjungan: "Paket Kunjungan",
+} as const;
 
 function safeImageStyle(imageUrl: string | null | undefined) {
   if (!imageUrl) return undefined;
@@ -77,6 +85,10 @@ export default function AdminDashboardSidebar({
   const [summaryLoading, setSummaryLoading] = useState(true);
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryReload, setSummaryReload] = useState(0);
+  const [reviews, setReviews] = useState<ReviewRecord[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [reviewsError, setReviewsError] = useState<string | null>(null);
+  const [reviewsReload, setReviewsReload] = useState(0);
   const [umkm, setUmkm] = useState<UmkmRecord[]>([]);
   const [umkmLoading, setUmkmLoading] = useState(true);
   const [umkmError, setUmkmError] = useState<string | null>(null);
@@ -92,6 +104,12 @@ export default function AdminDashboardSidebar({
     setUmkmLoading(true);
     setUmkmError(null);
     setUmkmReload((current) => current + 1);
+  }
+
+  function reloadReviews() {
+    setReviewsLoading(true);
+    setReviewsError(null);
+    setReviewsReload((current) => current + 1);
   }
 
   useEffect(() => {
@@ -120,6 +138,33 @@ export default function AdminDashboardSidebar({
       active = false;
     };
   }, [onSummaryChange, summaryReload]);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchReviewPage(1, 5)
+      .then((result) => {
+        if (!active) return;
+        setReviews(result.reviews);
+        setReviewsError(null);
+      })
+      .catch((loadError: unknown) => {
+        if (active) {
+          setReviewsError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Gagal memuat riwayat ulasan.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setReviewsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [reviewsReload]);
 
   useEffect(() => {
     let active = true;
@@ -239,6 +284,119 @@ export default function AdminDashboardSidebar({
             </p>
           )}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="review-history-title"
+        className="rounded-2xl border border-[#E5DDCB] bg-[#FDF8F2] p-4 shadow-[0_2px_10px_rgba(74,46,35,.06)]"
+      >
+        <header className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#A35C43]">
+              Suara pengunjung
+            </p>
+            <h2
+              id="review-history-title"
+              className="mt-1 text-base font-bold text-[#3D2018]"
+            >
+              Riwayat Pengisi Ulasan
+            </h2>
+            <p className="mt-1 text-xs text-[#75685F]">
+              Lima ulasan terbaru.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={reloadReviews}
+            disabled={reviewsLoading}
+            aria-label="Muat ulang riwayat ulasan"
+            className="shrink-0 rounded-full border border-[#E5DDCB] bg-white p-2 text-[#806B5C] hover:bg-[#FBF7F0] disabled:opacity-50"
+          >
+            <RefreshCw
+              size={14}
+              className={reviewsLoading ? "animate-spin" : ""}
+              aria-hidden="true"
+            />
+          </button>
+        </header>
+
+        {reviewsError ? (
+          <div
+            role="alert"
+            className="mt-3 rounded-xl border border-[#EACCC2] bg-[#FFF3EF] p-3 text-sm text-[#9B3D32]"
+          >
+            <p>{reviewsError}</p>
+            <button
+              type="button"
+              onClick={reloadReviews}
+              className="mt-2 font-semibold underline"
+            >
+              Coba lagi
+            </button>
+          </div>
+        ) : reviewsLoading ? (
+          <p role="status" className="py-6 text-center text-sm text-[#75685F]">
+            Memuat riwayat ulasan...
+          </p>
+        ) : reviews.length === 0 ? (
+          <p className="py-6 text-center text-sm text-[#75685F]">
+            Belum ada ulasan dari pengunjung.
+          </p>
+        ) : (
+          <ul className="mt-3 divide-y divide-[#E5DDCB]">
+            {reviews.map((review) => {
+              const name = review.name || "Pengunjung";
+              const date = new Date(review.createdAt);
+              const createdAt = Number.isNaN(date.getTime())
+                ? "Waktu tidak tersedia"
+                : date.toLocaleString("id-ID", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  });
+
+              return (
+                <li key={review.id} className="py-3 first:pt-0 last:pb-0">
+                  <article>
+                    <header className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5DDCB] bg-white text-sm font-bold text-[#3D2018]"
+                      >
+                        {name.trim().charAt(0).toLocaleUpperCase("id-ID") || "P"}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="truncate text-sm font-semibold text-[#3D2018]">
+                          {name}
+                        </h3>
+                        <span className="mt-0.5 inline-flex rounded-full border border-[#E5DDCB] bg-white px-2 py-0.5 text-xs font-medium text-[#715B4A]">
+                          {review.category
+                            ? reviewCategories[review.category]
+                            : "Belum dikategorikan"}
+                        </span>
+                      </div>
+                      <span
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#C59B4E]"
+                        aria-label={`Rating ${review.rating} dari 5 bintang`}
+                      >
+                        <Star size={13} fill="currentColor" aria-hidden="true" />
+                        {review.rating}/5
+                      </span>
+                    </header>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#3D2018]">
+                      {review.comment}
+                    </p>
+                    <time
+                      dateTime={review.createdAt || undefined}
+                      className="mt-1.5 block text-xs text-[#75685F]"
+                    >
+                      {createdAt}
+                    </time>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <section className={cardClass}>
